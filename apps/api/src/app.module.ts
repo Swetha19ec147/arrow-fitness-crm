@@ -9,7 +9,7 @@ import { RedisService } from './common/services';
 import { ErrorFilter } from './common/util';
 import { config } from './config';
 import { DbService } from './db/db.service';
-import { SCHEDULES } from './jobs/jobs.service';
+import { JobsService, jobsRunInApi, SCHEDULES } from './jobs/jobs.service';
 import { AuthModule } from './modules/auth.module';
 import { GymModule } from './modules/gym.module';
 import { DeskModule } from './modules/desk.module';
@@ -129,6 +129,7 @@ class HealthController {
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: RateLimitGuard },
     { provide: APP_FILTER, useClass: ErrorFilter },
+    ...(jobsRunInApi() ? [JobsService] : []),
   ],
 })
 export class AppModule {}

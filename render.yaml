@@ -1,0 +1,42 @@
+# Render Blueprint: the API on Render's free plan. Secrets are left blank (sync: false) and typed into the Render
+# dashboard when the Blueprint is created; they are never stored in this repository. Steps: docs/FREE-HOSTING.md
+services:
+  - type: web
+    name: arrow-fitness-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./infra/Dockerfile.api
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      # The API runs its own scheduled jobs; there is no separate worker on one free service.
+      - key: RUN_JOBS_IN_API
+        value: "true"
+      # Render's disk is wiped on every restart, so this log is short-lived. Render's own Logs page keeps the rest.
+      - key: ACCESS_LOG_DIR
+        value: /tmp/arrow-access
+      - key: GYM_TIMEZONE
+        value: Asia/Kolkata
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_ADMIN_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WEB_URL
+        sync: false
+      - key: WEB_ORIGINS
+        sync: false
+      - key: METRICS_TOKEN
+        sync: false
+      - key: HEARTBEAT_URL
+        sync: false
+      - key: ALERT_WEBHOOK_URL
+        sync: false

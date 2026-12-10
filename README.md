@@ -59,6 +59,7 @@ npm run dev:web                # http://localhost:3102
 | [docs/API.md](docs/API.md) | Every API route, role and request |
 | [docs/TEST-CASES.md](docs/TEST-CASES.md) | Automated checks, a manual walk-through, and what is **not** tested |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Putting it on a server, backups, WhatsApp setup |
+| [docs/FREE-HOSTING.md](docs/FREE-HOSTING.md) | Zero-cost setup: Neon, Render, Upstash |
 | [docs/GAP-ANALYSIS.md](docs/GAP-ANALYSIS.md) | Requirements against what exists |
 
 ## Checks
