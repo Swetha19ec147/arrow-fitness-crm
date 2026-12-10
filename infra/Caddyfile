@@ -1,0 +1,17 @@
+# Caddy gets and renews free HTTPS certificates by itself (Let's Encrypt) for the two addresses in infra/.env.
+{
+	email {$ACME_EMAIL}
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3102
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy api:4102
+}

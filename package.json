@@ -1,0 +1,47 @@
+{
+  "name": "arrow-fitness",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Arrow Fitness Gym CRM - simple CRM for gyms and fitness studios",
+  "workspaces": [
+    "packages/core",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:core": "npm run build -w @arrow/core",
+    "build": "npm run build:core && npm run build -w @arrow/api && npm run build -w @arrow/web",
+    "test": "npm run build:core && npm test -w @arrow/core && npm test -w @arrow/api",
+    "db:up": "docker compose -f infra/docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.dev.yml down",
+    "migrate": "npm run migrate -w @arrow/api",
+    "dev:api": "npm run dev -w @arrow/api",
+    "dev:worker": "npm run dev:worker -w @arrow/api",
+    "dev:web": "npm run dev -w @arrow/web",
+    "test:integration": "npm run build:core && npm run test:integration -w @arrow/api",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "npm run typecheck -w @arrow/core -w @arrow/api -w @arrow/web --if-present",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "overrides": {
+    "@nestjs/platform-express": {
+      "multer": "2.5.0",
+      "body-parser": "1.20.9"
+    },
+    "express": {
+      "body-parser": "1.20.9"
+    },
+    "postcss": "8.5.32"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^15.5.28",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.13.0",
+    "typescript-eslint": "^8.72.1"
+  }
+}

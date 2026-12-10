@@ -1,0 +1,26 @@
+# Builds the API image (also used for the worker and the migration job). Build context: repository root.
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/core/package.json packages/core/
+COPY apps/api/package.json apps/api/
+RUN npm ci -w @arrow/core -w @arrow/api --no-audit --no-fund
+COPY packages/core packages/core
+COPY apps/api apps/api
+RUN npm run build -w @arrow/core && npm run build -w @arrow/api \
+ && npm prune --omit=dev -w @arrow/core -w @arrow/api
+
+FROM node:22-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /app/node_modules node_modules
+COPY --from=build /app/packages/core/package.json packages/core/package.json
+COPY --from=build /app/packages/core/dist packages/core/dist
+COPY --from=build /app/apps/api/package.json apps/api/package.json
+COPY --from=build /app/apps/api/dist apps/api/dist
+WORKDIR /app/apps/api
+# Folder for the 1-year access log (a Docker volume is mounted here; it takes over this owner).
+RUN mkdir -p /var/log/arrow/access && chown -R node:node /var/log/arrow
+USER node
+EXPOSE 4102
+CMD ["node", "dist/main.js"]

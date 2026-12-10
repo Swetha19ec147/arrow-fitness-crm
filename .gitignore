@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.next/
+.expo/
+out/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+apps/mobile/android/
+apps/mobile/ios/
+infra/secrets/
+*.pem
+*.key
+*.tsbuildinfo
+
+# One-business restore copies hold customer data: never commit them (infra/scripts/restore-business.sh)
+restores/
+# Deploy history written on the server by infra/scripts/deploy.sh
+infra/deploys/
+
+
+# Generated analysis output
+graphify-out/
+
+# Local editor and tool settings
+.claude/
