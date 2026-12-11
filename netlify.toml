@@ -1,0 +1,13 @@
+# Website hosting on Netlify (free). The API runs separately on Render.
+# Netlify builds this on its own Linux servers from the GitHub repository (the Windows command-line build
+# writes broken server paths, so do not deploy from a Windows computer).
+[build]
+  base = "apps/web"
+  command = "npm run build"
+  # Relative to base: the Next.js output folder inside apps/web.
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Where the browser reaches the API. Baked in at build time.
+  NEXT_PUBLIC_API_URL = "https://arrow-fitness-api.onrender.com/api/v1"

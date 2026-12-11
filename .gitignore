@@ -26,3 +26,6 @@ graphify-out/
 
 # Local editor and tool settings
 .claude/
+
+# Netlify local link
+.netlify/
