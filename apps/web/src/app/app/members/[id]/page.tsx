@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { api } from '@/lib/api';
 import { PackagePicker, PaymentModal, ReceiptModal, type Pkg } from '@/components/parts';
+import { MemberCard } from '@/components/signature';
 import { DietPanel, GoalsPanel, ProgressPanel, WorkoutPanel } from '@/components/plans';
 import { Confirm, DateInput, Field, Loading, Modal, Money, PageHead, StateTag, Table, Tabs, useAction, useApi, Row } from '@/components/ui';
 import { dmy, hm, METHODS, methodLabel, minutes, rupees, toPaise } from '@/lib/format';
@@ -38,13 +39,7 @@ export default function MemberPage() {
               {role !== 'trainer' && <button className="btn" onClick={() => setDlg('renew')}>Renew / new package</button>}
               {role !== 'trainer' && <button className="btn p" onClick={() => setDlg('pay')}>Take payment</button>}
             </PageHead>
-            <div className="bar">
-              <b>{m.memberCode}</b><StateTag state={m.state} />
-              <span>Trainer: <b>{m.trainerName ?? 'not assigned'}</b></span>
-              <span>Expires: <b>{dmy(m.expiryDate)}</b></span>
-              {m.pendingPaise ? <span className="tag warn">Pending {rupees(m.pendingPaise)}</span> : null}
-              {m.goal && <span className="tag">Goal: {m.goal}</span>}
-            </div>
+            <MemberCard m={m} state={<StateTag state={m.state} />} />
             {m.state === 'expired' && <div className="banner">Membership expired on {dmy(m.expiryDate)}.</div>}
             <Tabs items={tabs} value={tab} onChange={setTab} />
 

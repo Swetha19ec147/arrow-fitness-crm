@@ -11,10 +11,15 @@ export class ApiError extends Error {
 }
 
 export const getToken = () => {
-  try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
+  try { return localStorage.getItem(TOKEN_KEY) ?? sessionStorage.getItem(TOKEN_KEY); } catch { return null; }
 };
-export const setToken = (t: string | null) => {
-  try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* private mode: stays signed in for this tab only */ }
+/** remember: true keeps the sign-in after the browser closes, false only for this tab. Left out, it keeps whichever the person chose at sign-in. */
+export const setToken = (t: string | null, remember?: boolean) => {
+  try {
+    const keepLocal = remember ?? localStorage.getItem(TOKEN_KEY) !== null;
+    localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+    if (t) (keepLocal ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
+  } catch { /* private mode: stays signed in for this tab only */ }
 };
 
 type Options = { method?: string; body?: unknown };
