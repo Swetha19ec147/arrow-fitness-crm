@@ -108,8 +108,8 @@ export function PageHead({ title, children }: { title: string; children?: ReactN
   );
 }
 
-export function Stat({ label, value, warn }: { label: string; value: ReactNode; warn?: boolean }) {
-  return <div className={`stat${warn ? ' warn' : ''}`}><small>{label}</small><b>{value}</b></div>;
+export function Stat({ label, value, warn, hero }: { label: string; value: ReactNode; warn?: boolean; hero?: boolean }) {
+  return <div className={`stat${warn ? ' warn' : ''}${hero ? ' hero' : ''}`}><small>{label}</small><b>{value}</b></div>;
 }
 
 export function Loading({ error, loading, children }: { error: string | null; loading: boolean; children: ReactNode }) {

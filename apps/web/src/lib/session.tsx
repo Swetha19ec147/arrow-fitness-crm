@@ -12,7 +12,7 @@ export interface Me {
 interface Session {
   me: Me | null;
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string, remember?: boolean) => Promise<void>;
   signOut: () => void;
   refresh: () => Promise<void>;
 }
@@ -36,9 +36,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('arrow:signed-out', out);
   }, [refresh]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
+  const signIn = useCallback(async (email: string, password: string, remember = true) => {
     const r = await api<{ token: string }>('/auth/login', { body: { email, password } });
-    setToken(r.token);
+    setToken(r.token, remember);
     await refresh();
   }, [refresh]);
 

@@ -1,5 +1,8 @@
-import { Big_Shoulders, Public_Sans } from 'next/font/google';
+import { Geist, Geist_Mono, Inter, Instrument_Serif } from 'next/font/google';
 
-/** Arrow Fitness type: Big Shoulders for headlines, Public Sans for text. Shared by the home page and the sign-in screens. */
-export const display = Big_Shoulders({ subsets: ['latin'], weight: ['800'], display: 'swap', variable: '--font-display' });
-export const body = Public_Sans({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-body' });
+/** Arrow Fitness type: Geist for text and headings, Geist Mono for figures. `display` is the mono face (CSS variable --font-display). */
+export const body = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-body' });
+export const display = Geist_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-display' });
+/** Sign-in page only (matches the supplied "Water bubble sign in" design): Instrument Serif title, Inter text. */
+export const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], display: 'swap', variable: '--font-serif' });
+export const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });

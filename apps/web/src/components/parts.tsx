@@ -24,7 +24,7 @@ export function BarChart({ title, data, money }: { title: string; data: { label:
   );
 }
 
-const SHADES = ['#ffd60a', '#f3eee3', '#b3ab97', '#8a6f00', '#4d4940', '#e5484d'];
+const SHADES = ['#f2a65a', '#f6efe8', '#8f8174', '#5a4d41', '#c97b2f', '#ff8f80'];
 export function Split({ title, data }: { title: string; data: { label: string; value: number }[] }) {
   const total = data.reduce((s, d) => s + d.value, 0);
   let acc = 0;
