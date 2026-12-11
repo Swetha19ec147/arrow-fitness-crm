@@ -138,7 +138,6 @@ export default function SignIn({
       </div>
       <div className="wb-foot">
         <span>{brand} CRM. {footer}</span>
-        <button type="button" aria-pressed={still} onClick={() => setStill((v) => !v)}>{still ? 'Play motion' : 'Pause motion'}</button>
       </div>
     </main>
   );
