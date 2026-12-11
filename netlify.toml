@@ -4,8 +4,8 @@
 [build]
   base = "apps/web"
   command = "npm run build"
-  # Counted from the repository root, not from base.
-  publish = "apps/web/.next"
+  # Netlify counts this from base (apps/web), so it is just .next. (The command line deploys differently.)
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
