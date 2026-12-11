@@ -11,3 +11,8 @@
   NODE_VERSION = "22"
   # Where the browser reaches the API. Baked in at build time.
   NEXT_PUBLIC_API_URL = "https://arrow-fitness-api.onrender.com/api/v1"
+
+# Run the Next.js runtime on Netlify's own builds. Without it the deploy is only static files:
+# no server, no middleware (so no Content-Security-Policy), and every page returns 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
