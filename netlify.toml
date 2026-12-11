@@ -4,8 +4,8 @@
 [build]
   base = "apps/web"
   command = "npm run build"
-  # Relative to base: the Next.js output folder inside apps/web.
-  publish = ".next"
+  # Counted from the repository root, not from base.
+  publish = "apps/web/.next"
 
 [build.environment]
   NODE_VERSION = "22"
